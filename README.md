@@ -2,7 +2,7 @@
 
 Experimentos de elección de líder en Raft sobre el simulador **raft-py**.
 
-## Cómo ejecutar los experimentos (uno a uno)
+## Cómo ejecutar los experimentos
 
 Requisitos: Python 3.10 o superior y `matplotlib` (para las gráficas). `pytest` es opcional.
 Ejecutad los comandos desde esta carpeta (la que contiene `experiments/`).
@@ -65,7 +65,6 @@ Solo se ha añadido código de experimentación en `experiments/`. El protocolo 
 | Escenario 1 (5) | 181,8 ± 19,4 [152–211] | 16 | 16 | 0 | 12 | 4 / 4 / 4 / 4 | 10/10 |
 | Escenario 2 (3, caída) | 212,9 ± 50,8 [155–299] | 13,8 [12–18] | 6 | 7,8 | 3 | 2 / 1 / 9,8 / 1 | 10/10 |
 
-![comparación](results/comparison.png)
 
 Teoría: una elección con un solo candidato cuesta **4(N−1)** mensajes; el tiempo es el mínimo de k temporizadores
 uniformes en [150, 300] más 2 ticks: **150 + 150/(k+1) + 2** (189,5 con 3 nodos, 177 con 5, 202 en la
@@ -110,4 +109,4 @@ docs/                          memoria, explicación de los experimentos y guía
 ## Uso de IA generativa
 
 El código de `experiments/`, las figuras y los borradores de la documentación se han elaborado con ayuda de
-un asistente de IA generativa (Claude, de Anthropic); el equipo los ha revisado y ejecutado.
+un asistente de IA generativa (Claude, de Anthropic).
