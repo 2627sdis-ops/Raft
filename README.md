@@ -103,7 +103,6 @@ experiments/extras.py          pérdida de mensajes y partición
 experiments/trace_example.py   traza paso a paso de un ejemplo
 experiments/plot*.py           gráficas
 results/                       datos (CSV), resúmenes, gráficas y trazas
-docs/                          memoria, explicación de los experimentos y guía de replicación (PDF)
 ```
 
 ## Uso de IA generativa
