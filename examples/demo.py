@@ -1,5 +1,5 @@
-"""5-node Raft cluster: elect a leader, replicate some entries, kill the
-leader, watch a new election, verify all state machines converge."""
+""" 5 nodos raft en el cluster: elegir un lider, replicar entradas, matar al lider,
+hacer nueva eleccion y verficar que el estado de las maquinas converge"""
 from __future__ import annotations
 
 import sys
