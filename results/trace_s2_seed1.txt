@@ -1,0 +1,48 @@
+Scenario s2: 3 nodes, seed 1, latency 1 tick, election timeout U(150, 300), heartbeat 50
+Initial election deadlines (randomised timeouts): node 1: t=165, node 2: t=283, node 3: t=277
+  t= 165  send RV  1->2 term=1
+  t= 165  send RV  1->3 term=1
+  t= 165  node 1: follower(term 0) -> candidate(term 1)
+  t= 166  send RVR 2->1 term=1 granted=True
+  t= 166  send RVR 3->1 term=1 granted=True
+  t= 166  node 2: follower(term 0) -> follower(term 1)
+  t= 166  node 3: follower(term 0) -> follower(term 1)
+  t= 167  send AE  1->2 term=1 (heartbeat)
+  t= 167  send AE  1->3 term=1 (heartbeat)
+  t= 167  node 1: candidate(term 1) -> leader(term 1)
+  t= 168  send AER 2->1 term=1
+  t= 168  send AER 3->1 term=1
+  t= 168  CONVERGED: node 1 is leader of term 1, all live followers accepted its heartbeat
+
+... 100 ticks of normal operation (heartbeats) ...
+  t= 217  send AE  1->2 term=1 (heartbeat)
+  t= 217  send AE  1->3 term=1 (heartbeat)
+  t= 218  send AER 2->1 term=1
+  t= 218  send AER 3->1 term=1
+  t= 267  send AE  1->2 term=1 (heartbeat)
+  t= 267  send AE  1->3 term=1 (heartbeat)
+  t= 268  send AER 2->1 term=1
+  t= 268  send AER 3->1 term=1
+
+  t= 268  *** CRASH: leader 1 isolated with net.isolate() ***
+  t= 317  send AE  1->2 term=1  [DROPPED: unreachable] (heartbeat)
+  t= 317  send AE  1->3 term=1  [DROPPED: unreachable] (heartbeat)
+  t= 367  send AE  1->2 term=1  [DROPPED: unreachable] (heartbeat)
+  t= 367  send AE  1->3 term=1  [DROPPED: unreachable] (heartbeat)
+  t= 417  send AE  1->2 term=1  [DROPPED: unreachable] (heartbeat)
+  t= 417  send AE  1->3 term=1  [DROPPED: unreachable] (heartbeat)
+  t= 467  send AE  1->2 term=1  [DROPPED: unreachable] (heartbeat)
+  t= 467  send AE  1->3 term=1  [DROPPED: unreachable] (heartbeat)
+  t= 489  send RV  2->1 term=2  [DROPPED: unreachable]
+  t= 489  send RV  2->3 term=2
+  t= 489  node 2: follower(term 1) -> candidate(term 2)
+  t= 490  send RVR 3->2 term=2 granted=True
+  t= 490  node 3: follower(term 1) -> follower(term 2)
+  t= 491  send AE  2->1 term=2  [DROPPED: unreachable] (heartbeat)
+  t= 491  send AE  2->3 term=2 (heartbeat)
+  t= 491  node 2: candidate(term 2) -> leader(term 2)
+  t= 492  send AER 3->2 term=2
+  t= 492  CONVERGED: node 2 is leader of term 2, all live followers accepted its heartbeat
+
+Sent messages by type: {'RV': 4, 'RVR': 3, 'AE': 16, 'AER': 7}
+Leaders seen per term: {1: [1], 2: [2]} -> SAFE (at most one leader per term)

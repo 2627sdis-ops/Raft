@@ -1,0 +1,3 @@
+case,runs,majority_new_leader_runs,majority_new_leader_mean,minority_new_leader_runs,old_leader_still_leader_runs,minority_term_inflation_mean,old_steps_down_mean,reconverge_mean,reconverge_max,leader_changed_by_heal_runs,safety
+a_leader_in_minority,200,200,191.3,0,200,0,23.0,23.0,42,0,200/200
+b_leader_in_majority,200,0,,0,200,4.4,,94.9,193,198,200/200

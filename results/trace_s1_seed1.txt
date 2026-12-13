@@ -1,0 +1,28 @@
+Scenario s1: 5 nodes, seed 1, latency 1 tick, election timeout U(150, 300), heartbeat 50
+Initial election deadlines (randomised timeouts): node 1: t=165, node 2: t=283, node 3: t=277, node 4: t=257, node 5: t=273
+  t= 165  send RV  1->2 term=1
+  t= 165  send RV  1->3 term=1
+  t= 165  send RV  1->4 term=1
+  t= 165  send RV  1->5 term=1
+  t= 165  node 1: follower(term 0) -> candidate(term 1)
+  t= 166  send RVR 2->1 term=1 granted=True
+  t= 166  send RVR 3->1 term=1 granted=True
+  t= 166  send RVR 4->1 term=1 granted=True
+  t= 166  send RVR 5->1 term=1 granted=True
+  t= 166  node 2: follower(term 0) -> follower(term 1)
+  t= 166  node 3: follower(term 0) -> follower(term 1)
+  t= 166  node 4: follower(term 0) -> follower(term 1)
+  t= 166  node 5: follower(term 0) -> follower(term 1)
+  t= 167  send AE  1->2 term=1 (heartbeat)
+  t= 167  send AE  1->3 term=1 (heartbeat)
+  t= 167  send AE  1->4 term=1 (heartbeat)
+  t= 167  send AE  1->5 term=1 (heartbeat)
+  t= 167  node 1: candidate(term 1) -> leader(term 1)
+  t= 168  send AER 2->1 term=1
+  t= 168  send AER 3->1 term=1
+  t= 168  send AER 4->1 term=1
+  t= 168  send AER 5->1 term=1
+  t= 168  CONVERGED: node 1 is leader of term 1, all live followers accepted its heartbeat
+
+Sent messages by type: {'RV': 4, 'RVR': 4, 'AE': 4, 'AER': 4}
+Leaders seen per term: {1: [1]} -> SAFE (at most one leader per term)

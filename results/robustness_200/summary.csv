@@ -1,0 +1,4 @@
+scenario,n,runs,election_mean,election_sd,election_min,election_max,convergence_mean,convergence_sd,msgs_mean,msgs_sd,msgs_min,msgs_max,rv_mean,rvr_mean,ae_mean,aer_mean,msgs_delivered_mean,msgs_live_mean,msgs_old_leader_mean,runs_concurrent_candidates,runs_extra_terms,safety_ok_runs
+baseline,3,200,190.9,29.8,152,290,191.9,29.8,8.0,0.4,8,12,2.0,2.0,2,2,6.0,8.0,0,2,0,200/200
+s1,5,200,178.4,22.4,152,279,179.4,22.4,16.3,1.5,16,24,4.1,4.1,4,4,12.3,16.3,0,7,0,200/200
+s2,3,200,204.0,37.1,152,299,205.0,37.1,13.3,1.5,12,18,2,1,9.3,1,3,6,7.3,0,0,200/200
